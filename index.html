@@ -8,13 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/*
-VOICE: quiet, contemplative, a museum after hours.
-IDEA: a spider's web of witnesses; one silk line runs from "seen by many" to "seen by one", and every text hangs from it.
-PICTURE: fine ink threads in 3D space, soft membranes for each text, small webs of quotes around them.
-COLOUR and TYPE: milk-white ground, ink, one living chartreuse; Instrument Serif + Inter.
-LAYOUT: full-bleed web, thin breadcrumb top-left, a reading panel that slides in on focus.
-*/
 :root{color-scheme:light;--bg:#f7f7f4;--ink:#151613;--soft:#6d6f66;--line:rgba(21,22,19,.14);--slime:#b9e82c;--panel:rgba(247,247,244,.88)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -26,7 +19,7 @@ header{position:fixed;top:0;left:0;right:0;padding:22px max(4vw,18px);pointer-ev
 .crumb button{font:inherit;color:inherit;background:none;border:0;padding:6px 2px;cursor:pointer;min-height:44px}
 .crumb button:hover,.crumb button:focus-visible{color:var(--ink);outline:none;text-decoration:underline;text-underline-offset:4px}
 .crumb .here{color:var(--ink)}
-/* start screen */
+
 #intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at center,rgba(247,247,244,.55),rgba(247,247,244,.94) 70%);transition:opacity 1s ease,visibility 1s;cursor:auto}
 #intro.gone{opacity:0;visibility:hidden}
 .card{text-align:center;max-width:560px;animation:rise 1.2s cubic-bezier(.16,1,.3,1) both}
@@ -42,7 +35,7 @@ header{position:fixed;top:0;left:0;right:0;padding:22px max(4vw,18px);pointer-ev
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 body.intro header,body.intro .modes{opacity:0;pointer-events:none}
 header,.modes{transition:opacity 1s ease}
-/* reading panel */
+
 #panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);padding:96px 36px 40px;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-left:1px solid var(--line);transform:translateX(104%);transition:transform .9s cubic-bezier(.16,1,.3,1);overflow-y:auto;z-index:2;cursor:auto}
 #panel.open{transform:none}
 #panel h2{font:400 clamp(30px,3.6vw,44px)/1.08 "Instrument Serif",serif;margin:0 0 8px;text-wrap:balance}
@@ -58,7 +51,6 @@ header,.modes{transition:opacity 1s ease}
 #panel .close{position:absolute;top:28px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
 #panel .close:focus-visible,#panel li button:focus-visible,.enter:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .enter{margin-top:28px;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--slime);color:#151613;font:500 15px Inter,sans-serif;cursor:pointer}
-/* view switch */
 .modes{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(247,247,244,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:3}
 .modes button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--soft);font:500 14px Inter,sans-serif;cursor:pointer;transition:background .4s,color .4s}
 .modes button[aria-checked=true]{background:var(--ink);color:var(--bg)}
@@ -98,7 +90,6 @@ body.reading .modes{opacity:0;pointer-events:none}
 </aside>
 <script>
 {
-/* rank: 0 = glory most seen by many, 7 = glory seen by one. para: wording is a paraphrase, swap in your edition's exact words */
 const TEXTS=[
  {id:'machiavelli',note:"A prince lives under constant public view, and in politics what people believe often matters more than what is true. So glory for Machiavelli is something a ruler manages through appearance. Yet he stops short with Agathocles: cruelty that wins power cannot be called virtue, so glory still answers to a standard that appearances cannot fully fake.",name:'Machiavelli',work:'The Prince',witness:'the people’s eyes',cluster:'appearance',rank:0,q:[
    {t:'These modes can make one acquire empire, but not glory.',c:'ch. 8',n:"Agathocles rose by his own effort rather than luck, yet Machiavelli denies him glory. Success alone is not enough, because the means are remembered too."},
@@ -135,7 +126,7 @@ const CLUSTERS=[
  {id:'higher',label:'Glory from a higher witness',x:220},
  {id:'story',label:'Glory as the telling',x:660}
 ];
-/* ---------- the web ---------- */
+
 const nodes=[],threads=[];
 const root={id:'root',label:'Who keeps glory?',kind:'root',r:16,seed:0,lay:{spectrum:[0,-470,0],clusters:[0,-470,0]}};nodes.push(root);
 const ends=[{label:'Seen by many',x:-960,y:-250,z:0},{label:'Seen by one',x:960,y:-250,z:0}];
@@ -159,7 +150,7 @@ CLUSTERS.forEach((c,k)=>{
 nodes.forEach(n=>{if(n.kind!=='passage'){[n.x,n.y,n.z]=n.lay.spectrum}else{n.x=n.parent.x+n.ox;n.y=n.parent.y+n.oy;n.z=n.parent.z+n.oz}});
 let mode='spectrum',fade={spectrum:1,clusters:0};
 
-/* ---------- camera: one light ease, quick to answer ---------- */
+
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HOME={fx:0,fy:-90,fz:0,dist:1650,yaw:0,pitch:0.12};
 const cam={...HOME,dist:3600,pitch:0.9,yaw:-0.5},tgt={...cam};
@@ -182,14 +173,14 @@ function proj(x,y,z){
   const s=Math.min(W,H)*1.15/Math.max(z,30);
   return [W/2+offX+x*s,H/2+offY+y*s,z,s];
 }
-/* a silk thread: sags a little, and bends toward the cursor when it passes near */
+
 function silk(a,b,alpha,sag=0.06,w=1){
   if(a[2]<30||b[2]<30||alpha<0.01)return;
   let mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2+Math.hypot(b[0]-a[0],b[1]-a[1])*sag;
   if(pull>0.01){const dx=mouse.x-mx,dy=mouse.y-my,d2=dx*dx+dy*dy,f=pull*Math.exp(-d2/(2*130*130));mx+=dx*0.55*f;my+=dy*0.55*f}
   ctx.globalAlpha=alpha;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.quadraticCurveTo(mx,my,b[0],b[1]);ctx.stroke();
 }
-/* a soft membrane for each point */
+
 function blob(x,y,r,t,seed,pts=22){
   ctx.beginPath();
   for(let i=0;i<=pts;i++){const a=i/pts*Math.PI*2,w=reduce?1:1+0.06*Math.sin(a*3+t*0.0016+seed)+0.04*Math.sin(a*5-t*0.0011+seed*2);
@@ -230,13 +221,12 @@ function frame(t){
     silk(P.get(root),E[0],.3*fs,0.04);silk(P.get(root),E[1],.3*fs,0.04);
     texts.forEach(n=>silk(spineAt(n.lay.spectrum[0]),P.get(n),(isLit(n)?.55:.2)*fs,0.02));
   }
-  // clusters: four hubs hang from the root, texts hang from their hub
+
   const H4=CLUSTERS.map(c=>proj(c.x,c.y,c.z));
   if(fc>0.01){
     H4.forEach((h,k)=>{silk(P.get(root),h,.4*fc,0.05);if(k<3)silk(h,H4[k+1],.18*fc,0.12)});
     texts.forEach(n=>silk(H4[CLUSTERS.indexOf(n.hub)],P.get(n),(isLit(n)?.55:.2)*fc,0.03));
   }
-  // small webs of quotes: spokes, an outer ring and an inner ring
   for(const n of texts){
     const ps=nodes.filter(p=>p.parent===n),lit=focus!==root&&(n===focus||n===focus.parent);
     const a=lit?.6:.16,c=P.get(n);
@@ -244,13 +234,11 @@ function frame(t){
       if(ps.length>2||j===0){const q2=P.get(nx);silk(q,q2,a*.7,-0.05,.8);
         const m1=proj(n.x+p.ox*.5,n.y+p.oy*.5,n.z+p.oz*.5),m2=proj(n.x+nx.ox*.5,n.y+nx.oy*.5,n.z+nx.oz*.5);silk(m1,m2,a*.5,-0.04,.7)}});
   }
-  // labels that sit on the threads
   ctx.textAlign='center';ctx.fillStyle='#151613';
   const lab=(txt,q,a,size,font='Inter,sans-serif',w=400,max=64)=>{if(a<0.02||q[2]<30)return;ctx.globalAlpha=a;ctx.font=`${w} ${Math.round(Math.min(max,Math.max(12,size*q[3])))}px ${font}`;ctx.fillText(txt,q[0],q[1])};
   E.forEach((q,k)=>lab(ends[k].label,[q[0],q[1]-16,q[2],q[3]],fs*.75,26));
   H4.forEach((q,k)=>lab(CLUSTERS[k].label,[q[0],q[1]-18,q[2],q[3]],fc*.75,24));
   H4.forEach(q=>{if(fc>0.02&&q[2]>30){ctx.globalAlpha=fc*.6;ctx.beginPath();ctx.arc(q[0],q[1],Math.max(2,4*q[3]),0,7);ctx.fill()}});
-  // points, far to near
   const order=[...nodes].sort((a,b)=>P.get(b)[2]-P.get(a)[2]);
   for(const n of order){
     const q=P.get(n),[x,y,z,s]=q;if(z<30)continue;
@@ -271,13 +259,11 @@ function frame(t){
     }
   }
   ctx.globalAlpha=1;
-  // the slime drop that follows the cursor
 
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
-/* ---------- focus ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function goTo(n,push=true){
   focus=n;
@@ -307,7 +293,6 @@ function renderPanel(n){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.stopPropagation();goTo(byId[b.dataset.go])}});
 document.getElementById('close').onclick=()=>goTo(focus.parent||root);
 
-/* ---------- pointer ---------- */
 let drag=null,moved=0;
 function pick(x,y){let best=null,bd=1e9;for(const n of nodes){const q=P.get(n);if(!q||q[2]<30)continue;const r=Math.max(16,n.r*q[3]+10),d=Math.hypot(q[0]-x,q[1]-y);if(d<r&&q[2]<bd){best=n;bd=q[2]}}return best}
 cv.addEventListener('pointermove',e=>{
